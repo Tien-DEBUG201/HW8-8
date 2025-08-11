@@ -1,23 +1,52 @@
 import logo from './logo.svg';
 import './App.css';
+import axios from 'axios';
+import { useEffect, useState } from 'react';
 
 function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
+  const [productName, setProductName] = useState("");
+  const[products, setProducts] = useState([]);
+
+  console.log(products, "products");
+
+  const handleClick = (e) =>{
+  
+  }
+
+  const fetchData = async () =>{
+    try {
+      const reponse = await axios.get("https://fakestoreapi.com/products");
+      setProducts(reponse.data);
+    } catch(error){
+      console.log("Error fetch data", error);
+    }
+  };
+
+  useEffect(()=>{
+    fetchData();
+  },
+  [productName])
+
+  return(
+    <div>
+      <input
+          type="text"
+          value={productName}
+          onChange={(e) => setProductName(e.target.value)}
+      />
+
+      {products.map((product)=>(
+        <div key={product.id}
+        className='product'
         >
-          Learn React
-        </a>
-      </header>
+          <h2>{product.title}</h2>
+          <p>{product.description}</p>
+          <p>Price: ${product.price}</p>
+          <img src={product.img} alt={product.title}/>
+
+        </div>
+      ))}
+
     </div>
   );
 }
