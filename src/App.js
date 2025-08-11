@@ -1,4 +1,3 @@
-import logo from './logo.svg';
 import './App.css';
 import axios from 'axios';
 import { useEffect, useState } from 'react';
@@ -9,10 +8,7 @@ function App() {
 
   console.log(products, "products");
 
-  const handleClick = (e) =>{
   
-  }
-
   const fetchData = async () =>{
     try {
       const reponse = await axios.get("https://fakestoreapi.com/products");
@@ -42,7 +38,7 @@ function App() {
           <h2>{product.title}</h2>
           <p>{product.description}</p>
           <p>Price: ${product.price}</p>
-          <img src={product.img} alt={product.title}/>
+          <img src={product.image} alt={product.title}/>
 
         </div>
       ))}
